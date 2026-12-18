@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ESP-IDF: Build",
+            "type": "shell",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\idf.ps1 build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "ESP-IDF: Full Clean",
+            "type": "shell",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File tools\\idf.ps1 fullclean",
+            "group": "build",
+            "problemMatcher": []
+        }
+    ]
+}
