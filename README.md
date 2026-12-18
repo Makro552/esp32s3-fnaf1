@@ -88,16 +88,25 @@ If you use long jumper wires and hear high-frequency hiss, add a `1 kOhm-4.7 kOh
 
 ## Quick Start (Pre-built Binary, No ESP-IDF Needed)
 
-1. **Flash the firmware** from the GitHub **Releases** page (`fnaf1_esp32s3_firmware_merged.bin`) to address `0x0` using `esptool` or Espressif Flash Download Tool. *(If you boot the board before step 3, it still runs in a basic text/silhouette fallback mode so you can verify your wiring.)*
-2. **Pack your own game assets** (requires Python 3.8+ and Pillow: `pip install pillow`):
+Requires **Python 3.8+**. Install Pillow and `esptool` once:
+```bash
+pip install pillow esptool
+```
+
+1. **Flash the firmware** from the GitHub **Releases** page (`fnaf1_esp32s3_firmware_merged.bin`) to address `0x0` (replace `COM3` with your port, e.g. `/dev/ttyUSB0` or `/dev/cu.usbserial-*`):
+   ```bash
+   esptool --chip esp32s3 -p COM3 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 fnaf1_esp32s3_firmware_merged.bin
+   ```
+   *(Or use Espressif Flash Download Tool / [ESP Tool JS](https://espressif.github.io/esptool-js/) at offset `0x0`. If you boot the board before step 3, it still runs in a basic text/silhouette fallback mode so you can verify your wiring.)*
+2. **Pack your own game assets** (tested on PC FNaF 1 v1.132):
    - On Windows, double-click `tools\pack_assets.bat` (opens a file picker for `FiveNightsatFreddys.exe`) or drag-and-drop `FiveNightsatFreddys.exe` onto `pack_assets.bat`.
    - On Linux/macOS/CLI:
      ```bash
      python3 tools/pack_assets.py /path/to/FiveNightsatFreddys.exe
      ```
-3. **Flash `build/assets.bin` to `0x210000`** (replace `COM3` with your serial port):
-   ```powershell
-   esptool --chip esp32s3 -p COM3 -b 460800 write_flash 0x210000 build\assets.bin
+3. **Flash `build/assets.bin` to `0x210000`**:
+   ```bash
+   esptool --chip esp32s3 -p COM3 -b 460800 write_flash 0x210000 build/assets.bin
    ```
 
 ---
@@ -116,7 +125,17 @@ py -3 tools/pack_assets.py "C:\Path\To\FiveNightsatFreddys.exe"
 # 3. Flash assets.bin to the 0x210000 partition
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\flash_assets.ps1 -Port COM3
 ```
+On **Linux/macOS** (inside an active ESP-IDF shell), use `idf.py` directly:
+```bash
+idf.py build && idf.py -p /dev/ttyUSB0 -b 460800 flash
+python3 tools/pack_assets.py /path/to/FiveNightsatFreddys.exe
+esptool.py --chip esp32s3 -p /dev/ttyUSB0 -b 460800 write_flash 0x210000 build/assets.bin
+```
 Note: `idf.py fullclean` wipes the `build/` folder (including `build/assets.bin`), so pass `--out assets.bin` if you want to keep your packed assets outside `build/`. To merge bootloader, partition table, and app into one `.bin` for flashing at `0x0`, run `tools\make_release_bin.ps1`.
+
+### Troubleshooting (ST7735S Displays & Flash)
+- **Inverted or swapped colors (red/blue) / 1-2 px border offset:** Cheap ST7735S modules come in slightly different panel revisions. In `main/hw_config.h`, try `LCD_INVERT 1` (for negative colors), `LCD_MADCTL 0xA8` (for BGR panels), or `LCD_X_OFFSET 1` / `LCD_Y_OFFSET 2`, then rebuild.
+- **Wrong board or `.exe` version:** You need an **N16R8** (16 MB Flash, 8 MB Octal PSRAM); 2 MB PSRAM or 8 MB Flash boards cannot hold the 6.46 MB PSRAM asset pack / 10.06 MB flash partition. `pack_assets.py` expects PC FNaF 1 **v1.132** (605 images / 52 sounds) and will exit with an error if the bank layout does not match.
 
 ### Modding & Build Flags
 - **Custom sprites or sounds (`--override-dir`):** Drop PNG/JPG/BMP images (`FAN_0.png`, `OFFICE_DARK.png`, `CAM1C_STAGE0.png`, etc.) or WAV files (`SND_NOSE_HONK.wav`, `SND_TITLE_MUSIC.wav`, `PHONE_NIGHT1.wav`, etc.) matching any asset name in `tools/pack_assets.py` into a folder and run:
