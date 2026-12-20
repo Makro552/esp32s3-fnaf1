@@ -898,11 +898,11 @@ void fnaf_engine_tick(int64_t now_us, const InputEvent *ev)
                 s_eng.state_enter_us = now_us;
             } else if (ev->pressed & ACT_MONITOR) {
                 if (s_eng.pub.custom_cursor == 4) {
-                    save_progress();
                     if (s_eng.pub.custom_ai[0] == 1 && s_eng.pub.custom_ai[1] == 9 &&
                         s_eng.pub.custom_ai[2] == 8 && s_eng.pub.custom_ai[3] == 7) {
                         trigger_jumpscare(ANIM_GOLDEN_FREDDY, now_us);
                     } else {
+                        save_progress();
                         start_night(7, now_us);
                     }
                 } else {

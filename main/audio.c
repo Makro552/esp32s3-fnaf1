@@ -370,7 +370,8 @@ static void audio_task(void *arg)
             if (amb_loop_asset == ASSET_COUNT) {
                 amb.active = false;
                 amb.asset_id = ASSET_COUNT;
-            } else if (!amb.active || amb_loop_asset == ASSET_SND_FREDDY_MUSIC ||
+            } else if (!amb.active ||
+                       (amb_loop_asset == ASSET_SND_FREDDY_MUSIC && amb.asset_id != amb_loop_asset) ||
                        (amb.loop && amb.asset_id != amb_loop_asset)) {
                 adpcm_start_stream(&amb, amb_loop_asset, true, amb_loop_gain);
             } else if (amb.loop && amb.asset_id == amb_loop_asset) {

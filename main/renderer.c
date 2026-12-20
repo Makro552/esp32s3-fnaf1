@@ -60,7 +60,7 @@ static void fb_char(uint16_t *fb, int x, int y, char c, uint16_t fg, int scale)
     const uint8_t *g = &font5x7[(uint8_t)c * 5];
     for (int col = 0; col < 5; col++) {
         uint8_t bits = g[col];
-        for (int row = 0; row < 7; row++) {
+        for (int row = 0; row < 8; row++) {
             if ((bits >> row) & 1) {
                 if (scale == 1) {
                     fb_pset(fb, x + col, y + row, fg);

@@ -85,8 +85,8 @@ void fnaf_assets_init(void)
         bool is_audio = (ent.flags & (ASSET_FLAG_PCM16 | ASSET_FLAG_ADPCM4)) != 0;
         if (!is_audio) {
             size_t bpp = (ent.flags & ASSET_FLAG_GRAY8) ? 1u : 2u;
-            size_t need = (size_t)ent.w * (size_t)ent.h * bpp;
-            if (need == 0 || (size_t)ent.byte_size < need) {
+            uint64_t need = (uint64_t)ent.w * (uint64_t)ent.h * (uint64_t)bpp;
+            if (need == 0 || (uint64_t)ent.byte_size < need) {
                 ESP_LOGW(TAG, "Skipping truncated visual asset %u (%ux%u, %lu B)",
                          ent.id, ent.w, ent.h, (unsigned long)ent.byte_size);
                 continue;
