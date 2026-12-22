@@ -10,7 +10,7 @@ No copyrighted sprites, audio, or game files are included in this repo. Instead,
 
 **Full demo with audio** (recorded straight from the salvaged speaker):
 
-https://github.com/user-attachments/assets/7e3f2586-7a6f-47dd-b8d7-9f4e0f6486fa
+https://github.com/user-attachments/assets/c37b5b86-aad4-4902-9530-14458e19b727
 
 <table>
   <tr>
