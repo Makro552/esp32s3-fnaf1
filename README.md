@@ -55,6 +55,8 @@ I built this on a student budget, so instead of buying an I2S DAC module I raide
 - Speaker: pulled out of a broken Samsung Galaxy Tab S6 Lite (~7.3 Ohm).
 - Why PWM instead of I2S PDM: I tried ESP32-S3's built-in `I2S PDM TX` first, but it had annoying crackling even when muted (unplugging `GPIO 6` made it dead silent, so the amp itself wasn't the problem). Switching to 78.125 kHz 10-bit LEDC PWM updated at 32 kHz (with basic dithering) fixed it: at silence it sits flat at 50% duty cycle (`512/1024`) and stays quiet.
 
+*(Note: I'm a student learning as I go, so I used an AI coding assistant for parts of the C/Python code while I salvaged and soldered the hardware, tested the game mechanics, and debugged everything on the board.)*
+
 | Complete Breadboard Build (ESP32-S3, ST7735S, CardKB, `8002B` Amp &amp; Tab S6 Lite Speaker) | Close-up: Copper `SHDN` Jumper, `104` Cap &amp; `15 kOhm` Resistor |
 |---|---|
 | ![Salvaged Hardware Setup](docs/media/hardware_setup.jpg) | ![Salvaged 8002B Amp Close-up](docs/media/salvaged_amp.jpg) |
