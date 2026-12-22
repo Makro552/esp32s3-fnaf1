@@ -378,7 +378,7 @@ static void audio_task(void *arg)
                 amb.gain_q8 = amb_loop_gain;
             }
         } else if (!amb.active && amb_loop_asset != ASSET_COUNT) {
-            // One-shot ambient track finished -> resume looping ambience seamlessly
+            // One-shot ambient track finished, resume looping ambience
             adpcm_start_stream(&amb, amb_loop_asset, true, amb_loop_gain);
         }
 

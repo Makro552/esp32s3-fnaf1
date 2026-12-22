@@ -6,6 +6,27 @@ No copyrighted sprites, audio, or game files are included in this repo. Instead,
 
 ---
 
+## Gameplay & Photos
+
+<table>
+  <tr>
+    <td align="center" width="51%">
+      <img src="docs/media/demo_gameplay.webp" alt="FNaF 1 title screen, office, cameras, nose honk, and Foxy CAM 2A sprint on ESP32-S3" width="100%" /><br/>
+      <sub>Title screen, office doors &amp; lights, cameras, nose <code>HONK!</code>, and Foxy <code>CAM 2A</code> sprint &amp; jumpscare</sub>
+    </td>
+    <td align="center" width="49%">
+      <img src="docs/media/demo_highlights.webp" alt="Power Out Freddy, Custom Night 1/9/8/7 Golden Freddy, 5 to 6 AM confetti, and Pink Slip on ESP32-S3" width="100%" /><br/>
+      <sub>Power Out Freddy, Custom Night <code>1/9/8/7</code> Golden Freddy, <code>5 → 6 AM</code> confetti &amp; Pink Slip</sub>
+    </td>
+  </tr>
+</table>
+
+| Title Screen (2 Stars + Unlocks) | Office (`160×128` Panoramic Pan) | Cameras (`CAM 1A` Show Stage) |
+|---|---|---|
+| ![Title Screen](docs/media/title_screen.jpg) | ![Office View](docs/media/office_view.jpg) | ![CAM 1A Show Stage](docs/media/camera_1a.jpg) |
+
+---
+
 ## What's Included
 
 - **Full game flow:** Boot warning (including the 1-in-100 eyeless Bonnie boot flash), animated title screen with Freddy twitches and TV static, *Help Wanted* newspaper, 12:00 AM night intro screens, Nights 1-5, unlockable 6th Night, Custom Night (0-20 AI + `1/9/8/7` easter egg), 3 completion stars saved to NVS flash, rolling 5 -> 6 AM screen, and all three endings (Paycheck, Overtime, Pink Slip).
@@ -29,6 +50,10 @@ I built this on a student budget, so instead of waiting for an I2S DAC module I 
 - **Amplifier:** an `8002B` 3 W mono amp salvaged from an old car Bluetooth handsfree speaker (`ZYB-BYL02`). Since the ESP32-S3 only has BLE (no Classic Bluetooth A2DP), I desoldered three tiny SMD parts with a regular soldering iron (no hot-air station, just patience) to isolate the old BT chip, bridged Pin 1 (`SHDN`) to `GND` with a copper wire to keep the amp permanently enabled, and fed `GPIO 6` into the input through a `15 kOhm` resistor and a `100 nF` (`104`) ceramic cap.
 - **Speaker:** pulled out of a broken **Samsung Galaxy Tab S6 Lite** (~7.3 Ohm).
 - **Why LEDC PWM instead of I2S PDM:** I tried ESP32-S3's built-in `I2S PDM TX` first, which produced loud sigma-delta idle-tone crackling even while muted (unplugging `GPIO 6` went dead silent, proving the amp board itself was clean). Switching to a 78.125 kHz 10-bit LEDC PWM carrier updated at 32 kHz with 1st-order error-diffusion dithering solved it completely: at silence it holds an exact 50% duty cycle (`512/1024`) and stays dead quiet.
+
+| Complete Breadboard Build (ESP32-S3, ST7735S, CardKB, `8002B` Amp &amp; Tab S6 Lite Speaker) | Close-up: Copper `SHDN` Jumper, `104` Cap &amp; `15 kOhm` Resistor |
+|---|---|
+| ![Salvaged Hardware Setup](docs/media/hardware_setup.jpg) | ![Salvaged 8002B Amp Close-up](docs/media/salvaged_amp.jpg) |
 
 ---
 
@@ -82,7 +107,7 @@ If you use long jumper wires and hear high-frequency hiss, add a `1 kOhm-4.7 kOh
 | **Custom Night** | `L_DOOR` / `R_DOOR`: Select slot / `READY`<br>`L_LIGHT` / `R_LIGHT`: AI `-` / `+`<br>`MONITOR`: Jump to `READY` / Start<br>`L_LIGHT + R_LIGHT`: Back | `A`/`D` or `←`/`→`: Select slot / `READY`<br>`Q`/`W` or `E`/`R`: AI `-` / `+`<br>`Space` / `Enter`: Jump to `READY` / Start<br>`K` / `C` / `Esc` / `Backspace`: Back |
 | **Office** | `L_DOOR` / `R_DOOR`: Toggle doors<br>`L_LIGHT` / `R_LIGHT`: Toggle lights<br>`L_LIGHT + R_LIGHT`: Mute Phone Guy<br>`MONITOR`: Open cameras | `A`/`←` / `D`/`→`: Toggle doors<br>`Q`/`W` / `E`/`R`: Toggle lights<br>`Space` / `Enter`: Open cameras<br>`N` / `H` / `B`: Freddy nose honk<br>`K` / `C` / `Esc` / `Backspace`: Mute Phone Guy |
 | **Cameras** | `L_LIGHT` / `R_LIGHT`: Prev / Next cam<br>`L_DOOR` / `R_DOOR`: Quick-jump `1C` / `4B`<br>`MONITOR`: Close cameras | `Q`/`W` / `E`/`R`: Prev / Next cam<br>`A` / `D`: Quick-jump `1C` / `4B`<br>`1`-`9`, `0`, `-`: Direct cam `1A`-`7`<br>`Space` / `Enter`: Close cameras |
-| **Volume** | — | `↑` / `X` / `.` / `+` / `=`: Volume up (+10%)<br>`↓` / `Z` / `,`: Volume down (-10%)<br>`M`: Mute / Unmute |
+| **Volume** | - | `↑` / `X` / `.` / `+` / `=`: Volume up (+10%)<br>`↓` / `Z` / `,`: Volume down (-10%)<br>`M`: Mute / Unmute |
 
 ---
 
@@ -190,7 +215,7 @@ Note: `idf.py fullclean` wipes the `build/` folder (including `build/assets.bin`
 
 I'm a student building hardware projects on a tight budget (as you can probably tell from the salvaged car Bluetooth amp and dead tablet speaker). If you liked this port and want to help fund actual new parts and future ESP32 projects so fewer innocent gadgets have to be sacrificed 😁:
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/Makro552)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/makro552)
 
 ---
 

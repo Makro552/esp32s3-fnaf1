@@ -9,6 +9,10 @@ sdkconfig.old
 *.jpeg
 *.bmp
 *.gif
+*.webp
+!docs/media/
+!docs/media/*.jpg
+!docs/media/*.webp
 *.wav
 *.ogg
 *.mp3
